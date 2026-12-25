@@ -1,0 +1,37 @@
+name: Gerar APK
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Montar o app Android
+        run: |
+          mkdir -p app/www && cd app
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          echo '<p>O Sistema</p>' > www/index.html
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.elcasdev.osistema",
+            "appName": "O Sistema",
+            "webDir": "www",
+            "server": { "url": "https://elcasdev.github.io/o-sistema/" }
+          }
+          JSON
+          npx cap add android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v6
+        with:
+          name: o-sistema-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
