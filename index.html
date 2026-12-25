@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O Sistema</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#040a18;--p:#08152e;--l:#24519c;--g:#7fd4ff;--t:#dcebff;--d:#87a2cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:18px/1.35 'Barlow Condensed',system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+section{background:var(--p);border:1px solid var(--l);outline:1px solid var(--l);outline-offset:3px;box-shadow:0 0 24px #1c6fff33;padding:16px;margin:0 0 20px}
+h1,h2{margin:0 0 10px;font-weight:600;color:var(--g);text-shadow:0 0 10px #3aa8ff88}h1{font-size:1.5rem}h2{font-size:1.1rem}
+.rank{font-size:4rem;line-height:1;color:var(--g);text-shadow:0 0 22px #3aa8ff;float:right}
+.bar{height:6px;background:#122a55}.bar i{display:block;height:100%;background:var(--g)}
+.attr{display:grid;grid-template-columns:110px 1fr 28px;gap:8px;align-items:center;margin:6px 0}
+button,input{font:inherit;color:var(--t);background:#0d2148;border:1px solid var(--l);padding:10px;min-height:44px}
+button{cursor:pointer}:focus-visible{outline:2px solid var(--g)}
+.m{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;margin:6px 0}
+.m[aria-pressed=true]{background:#14478f;border-color:var(--g)}
+label{display:block;margin:10px 0}label input{display:block;width:100%}
+small,p{color:var(--d)}
+main{padding-bottom:80px}a{color:var(--g)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--p);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;padding:12px 2px;font-size:.85rem}nav [aria-current=true]{color:var(--g);box-shadow:inset 0 2px var(--g)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}button:disabled{opacity:.45}
+:root{--bg:#080d19;--p:#131c2f;--l:#4a86e8;--g:#8fc4ff;--t:#eef4ff;--d:#93a7c9}
+body{background:radial-gradient(ellipse at 50% 0,#17305c,var(--bg) 60%) fixed var(--bg)}
+section{position:relative;outline:0;border-width:2px}
+section::before,section::after{content:"";position:absolute;width:18px;height:18px;border:solid var(--t);pointer-events:none}
+section::before{top:-5px;left:-5px;border-width:2px 0 0 2px}section::after{right:-5px;bottom:-5px;border-width:0 2px 2px 0}
+h1,h2{text-transform:uppercase;color:var(--t)}h1{font-size:1.9rem}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.hud .bar{width:170px;height:10px;border:1px solid var(--l)}
+.hud b{font-size:1.3rem}.timer{text-align:center;font-size:1.2rem}
+.m span::first-letter{color:var(--g)}.m[aria-pressed=true] span{text-decoration:line-through}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{border:2px solid var(--l);padding:12px}.card b{float:right;font-size:1.5rem}
+nav svg{display:block;margin:0 auto 2px;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
+input{min-width:0}.row input{flex:1}
+#pop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:24px;text-align:center;z-index:9}#pop section{width:100%;max-width:340px}
+:root{--bg:#070b15;--p:#101a30;--l:#2b4070;--g:#5b8cff}
+body{background:linear-gradient(#5b8cff0a 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#5b8cff0a 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
+section{border-width:1px;box-shadow:none}section::before,section::after{border-color:var(--g)}
+h1,h2{font-size:1.15rem;letter-spacing:.12em;border-left:3px solid var(--g);padding-left:8px;text-shadow:none}
+.perfil{display:flex;gap:14px;align-items:center}.selo{font-size:2.4rem;border:2px solid var(--g);width:64px;height:64px;display:grid;place-items:center}
+.itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.item{border:1px solid var(--l);padding:10px;text-align:center}.item i{display:block;font-size:2rem;font-style:normal}.item button{width:100%}.off{opacity:.35;filter:grayscale(1)}
+.semana{display:flex;gap:6px;align-items:flex-end;height:90px}.semana div{flex:1;background:var(--g);min-height:3px}
+.relogio{font-size:4rem;text-align:center}nav button{font-size:.75rem}
+@media(min-width:800px){main{max-width:720px;margin-left:max(190px,calc(50% - 270px))}nav{top:0;right:auto;width:170px;flex-direction:column;justify-content:flex-start}nav button{flex:0;font-size:1.05rem;text-align:left}nav svg{display:inline;vertical-align:middle;margin:0 10px 0 4px}}
+</style></head><body><main id="app"><p>Carregando o Sistema…</p></main><p id="msg" role="status" style="text-align:center"></p>
+<script>
+const R=[['E',0],['D',1100],['C',4800],['B',9600],['A',19000],['S',29000]];
+const app=document.getElementById('app'),msg=t=>document.getElementById('msg').textContent=t;
+const copy=o=>JSON.parse(JSON.stringify(o)),key=d=>d.toLocaleDateString('sv');
+const cap=n=>Math.max(1,Math.min(10,Math.round(n)));
+let S=null,save=()=>{},confirmReset=false;
+
+const livre=k=>S.plan?.[k]??[0,6].includes(new Date(k+'T12:00').getDay());
+let tab='missoes',buy=null;
+const LOJA=[['🍫 Lanche especial',30],['🐾 Mimo para os pets',50],['☕ Café numa cafeteria',60],['🎬 Noite de filme com pizza',90],['🌤️ Tarde livre',120],['🎫 Passe de folga',150],['🌳 Passeio na natureza',200],['🎮 Jogo ou item para o PC',600]];
+const GEAR=[['foco','📿','Amuleto de foco','+5% de XP',100],['bolsa','👝','Bolsa do coletor','+10% de moedas',150],['anel','💍','Anel da disciplina','+10% de XP',400]];
+const CHEFES=[['😴','A Preguiça',3],['⏰','O Botão Soneca',7],['📱','A Distração',14],['🥱','O Cansaço',21],['🕸️','A Procrastinação',30],['🪞','O Antigo Eu',60]];
+let fim=0,dur=25;
+function total(){let xp=(S.chefes||0)*100,m=xp/10;for(const[k,x]of Object.entries(S.days)){const e=S.eq||{},v=pts(x)*(1+(e.foco&&k>=e.foco?.05:0)+(e.anel&&k>=e.anel?.1:0));xp+=v;m+=v/10*(e.bolsa&&k>=e.bolsa?1.1:1)}return[Math.round(xp),Math.floor(m)]}
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+function tick(){if(!fim||!S)return;const r=fim-Date.now(),e=document.getElementById('relogio');if(e)e.textContent=mmss(r);if(r<=0){fim=0;const t=today();t.foco=(t.foco||0)+dur;if(t.foco>=30)t.d.est=true;render();save()}}
+function today(){const k=key(new Date());
+ if(!S.days[k]){if(S.next){S.wake=S.next;delete S.next}S.days[k]={f:livre(k),d:{}}}
+ return S.days[k]}
+const main=x=>x.f?(x.d.est||x.d.arr||x.d.for||x.d.cam):x.d.aula;
+const pts=x=>(x.d.acordar?35:0)+(main(x)?35:0)+[['for',8],['cam',8],['agua',4],['sono',4],['pets',3],['lazer',3]].reduce((s,[i,v])=>s+(x.d[i]?v:0),0);
+function attrs(){const a=copy(S.base),w={};let est=0,full=0;
+ for(const[k,x]of Object.entries(S.days)){const d=new Date(k+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);
+  const s=w[key(d)]||=[0,0,0,0];s[0]+=!!x.d.for;s[1]+=!!x.d.cam;s[2]+=!!(x.d.agua&&x.d.sono);s[3]+=!!(x.d.pets||x.d.lazer);
+  est+=!!x.d.est;full+=!!(x.d.acordar&&main(x))}
+ for(const s of Object.values(w)){a['Força']+=s[0]>=2;a['Resistência']+=s[1]>=2;a['Vitalidade']+=s[2]>=5;a['Vínculo']+=s[3]>=5}
+ a.Sabedoria+=Math.floor(est/20);a.Disciplina+=Math.floor(full/7);return a}
+
+function semana(){return [0,1,2,3,4,5,6].map(n=>{const d=new Date();d.setDate(d.getDate()+n);const k=key(d),f=S.days[k]?S.days[k].f:livre(k);
+ return `<div class="row"><span>${n?d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}):'Hoje'}<br><small>Acordar ${n&&S.next?S.next:S.wake}</small></span><button data-plan="${k}">${f?'Dia livre':'Aula ou trabalho'}</button></div>`}).join('')}
+const IC={foco:'M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l3 2',chefes:'M12 3l3 6 6 1-4.5 4 1 7-5.500-3-5.500 3 1-7L3 10l6-1z',missoes:'M12 2l10 10-10 10L2 12zM8 12l3 3 5-6',agenda:'M3 5h18v16H3zM3 10h18M8 2v5M16 2v5',status:'M4 21V12M12 21V3M20 21V8',loja:'M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2',ajustes:'M3 7h11M18 7h3M3 17h3M10 17h11M14 4h4v6h-4zM6 14h4v6H6z'};
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const resto=()=>{const f=new Date();f.setHours(24,0,0,0);return new Date(f-Date.now()).toISOString().slice(11,19)};
+function sequencia(){let n=0;const d=new Date();for(let i=0;;i++){const x=S.days[key(d)];if(x&&x.d.acordar&&main(x))n++;else if(i)break;d.setDate(d.getDate()-1)}return n}
+let lvl=0,dia=key(new Date());
+setInterval(()=>{tick();const e=document.getElementById('timer');if(e)e.textContent=resto();if(uid&&S&&key(new Date())!==dia){dia=key(new Date());render()}},1000);
+function render(){if(!S)return assess();
+ const t=today(),[xp,ganhas]=total(),coins=Math.max(0,ganhas-(S.gasto||0));
+ let i=0;while(R[i+1]&&xp>=R[i+1][1])i++;
+ const n=R[i+1],pct=n?(xp-R[i][1])/(n[1]-R[i][1])*100:100,a=attrs(),top=Math.max(10,...Object.values(a));
+ const m=(id,name,tag)=>`<button class="m" data-m="${id}" aria-pressed="${!!t.d[id]}"><span>${t.d[id]?'✓':'○'} ${name}</span><small>${tag}</small></button>`;
+ const telas={
+ missoes:`<section><h1>Missões diárias</h1><p class="timer">Tempo restante: <b id="timer">${resto()}</b></p><p>${pts(t)} de 100 XP. ${t.f?'Obrigatória: acordar e ao menos uma entre estudar, arrumar ou treinar.':'Obrigatórias: acordar e comparecer.'}</p>
+ ${m('acordar','⏰ Acordar até '+S.wake,'35 XP')}${t.f?m('arr','🧹 Arrumar algo em casa','principal'):m('aula','🎒 Aula ou trabalho','35 XP')}${m('est','📚 Estudar 30 min',t.f?'principal':'Sabedoria')}
+ ${m('for','🏋️ Força, 20 min','2x semana')}${m('cam','🚶 Caminhada, 15 min','2x semana')}${m('agua','💧 Beber água','4 XP')}${m('sono','🌙 Dormir no horário','4 XP')}${m('pets','🐾 Brincar com os pets','3 XP')}${m('lazer','🎮 Lazer','3 XP')}</section>
+ <section><h2>Missões pessoais</h2>${(S.extra||[]).map(q=>`<div class="row">${m(q.id,esc(q.nome),'sem XP')}<button data-del="${q.id}" aria-label="Apagar missão">✕</button></div>`).join('')}<div class="row"><input id="nova" maxlength="40" placeholder="Nova missão"><button id="add">Adicionar</button></div></section>`,
+ agenda:`<section><h1>Semana</h1><p>Toque para marcar cada dia como livre ou de aula e trabalho.</p>${semana()}<p><a href="https://calendar.google.com" target="_blank" rel="noopener">Abrir o Google Agenda</a></p></section>`,
+ status:`<section><div class="rank" aria-label="Rank">${R[i][0]}</div><h1>Status</h1><p>${xp} XP${n?`, faltam ${n[1]-xp} para o rank ${n[0]}`:''}</p><div class="bar"><i style="width:${pct}%"></i></div></section>
+ <section><h2>Atributos</h2><div class="grid">${Object.entries(a).map(([k,v])=>`<div class="card"><b>${v}</b>${k}<div class="bar" style="clear:both"><i style="width:${v/top*100}%"></i></div></div>`).join('')}</div></section>`,
+ ajustes:`<section><h1>Ajustes</h1><label>Meta de acordar (vale a partir de amanhã)<input type="time" id="wake" value="${S.next||S.wake}"></label><button id="reset">${confirmReset?'Toque de novo para apagar tudo':'Zerar dados'}</button> <button id="sair">Sair</button></section>`};
+ const seq=sequencia(),horas=Object.values(S.days).filter(x=>x.d.est).length/2;
+ const dias=[6,5,4,3,2,1,0].map(n=>{const d=new Date();d.setDate(d.getDate()-n);const x=S.days[key(d)];return x?pts(x):0});
+ const feitos=[['🎯','Primeiros passos',xp>0],['🔥','3 dias seguidos',seq>=3],['⚡','Semana forte',seq>=7],['💎','Inquebrável',seq>=30],['📚','10 h de estudo',horas>=10],['🛒','Primeira compra',(S.gasto||0)>0],['👑','Rank D',i>=1],['⚔️','Primeiro chefão',S.chefes>0]];
+ telas.status+=`<section><h2>Últimos 7 dias</h2><div class="semana">${dias.map(v=>`<div style="height:${v}%" title="${v} XP"></div>`).join('')}</div></section><section><h2>Conquistas</h2><div class="itens">${feitos.map(([e,nome,ok])=>`<div class="item ${ok?'':'off'}"><i>${e}</i>${nome}</div>`).join('')}</div></section>`;
+ telas.loja=`<section><h1>Loja do Sistema</h1><p>🔷 ${coins} moedas</p><h2>Equipamentos</h2><div class="itens">${GEAR.map(([id,e,nome,d,c])=>{const tem=S.eq?.[id];return `<div class="item"><i>${e}</i>${nome}<p>${d}</p><button data-gear="${id}" ${tem||coins<c?'disabled':''}>${tem?'Equipado':c+' moedas'}</button></div>`}).join('')}</div></section>
+ <section><h2>Lazer e recompensas</h2><div class="itens">${LOJA.map(([nome,c],j)=>`<div class="item">${nome}<p>${c} moedas</p><button data-buy="${j}" ${coins<c?'disabled':''}>${buy===j?'Confirmar':'Comprar'}</button></div>`).join('')}</div></section>`;
+ telas.foco=`<section><h1>Sessão de foco</h1><div class="relogio" id="relogio">${fim?mmss(fim-Date.now()):dur+':00'}</div>${fim?'<button class="m" id="parar">Cancelar</button>':[25,45,60].map(n=>`<button data-foco="${n}">Iniciar ${n} min</button> `).join('')}<p>Hoje: ${t.foco||0} min. Com 30 min, a missão de estudo é marcada.</p></section>`;
+ const c=CHEFES[S.chefes||0];
+ telas.chefes=`<section><h1>Chefões</h1>${c?`<div class="item"><i>${c[0]}</i><h2>${c[1]}</h2><p>Exige ${c[2]} dias seguidos. Sequência atual: ${seq}. Vale 100 XP.</p><button id="chefe" ${seq<c[2]?'disabled':''}>Derrotar</button></div>`:'<p>Todos os chefões foram derrotados.</p>'}</section>`;
+ const lv=1+Math.floor(xp/200);
+ app.innerHTML=`<section class="perfil"><div class="selo">${R[i][0]}</div><div style="flex:1"><b>Jogador, rank ${R[i][0]}</b><div>Nível ${lv}, sequência 🔥 ${sequencia()}, 🔷 ${coins}</div><div class="bar"><i style="width:${xp%200/2}%"></i></div></div></section>`+telas[tab]+`<nav>${[['missoes','Missões'],['agenda','Agenda'],['foco','Foco'],['chefes','Chefes'],['status','Status'],['loja','Loja'],['ajustes','Ajustes']].map(([id,nome])=>`<button data-tab="${id}" aria-current="${tab===id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[id]}"/></svg>${nome}</button>`).join('')}</nav>`;
+ if(lvl&&lv>lvl&&!document.getElementById('pop'))document.body.insertAdjacentHTML('beforeend',`<div id="pop" role="dialog"><section><h2>[Sistema] Nível ${lv} alcançado</h2><button id="fechar">Fechar</button></section></div>`);
+ lvl=lv}
+function assess(){const f=(id,l)=>`<label>${l}<input type="number" min="0" inputmode="numeric" id="${id}"></label>`;
+ app.innerHTML=`<section><h1>[Sistema] Avaliação inicial</h1><p>Sente dor no peito, tontura, falta de ar incomum ou tem problema de coração ou pressão? Se sim, não faça os testes físicos e procure um médico. Deixe esses campos vazios.</p><p>Nos testes, pare antes da exaustão ou ao sentir dor.</p>
+ ${f('fl','Flexões seguidas (pode apoiar os joelhos)')}${f('ag','Agachamentos seguidos')}${f('pr','Prancha, em segundos')}${f('ca','Caminhada de 6 min, em metros')}${f('es','Minutos de estudo com foco, sem parar')}${f('co','Copos de água por dia')}<button id="go">Despertar o Sistema</button></section>`}
+
+const clique=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='entrar')return entrar();
+ if(!uid)return;
+ if(b.id==='sair')return sb.auth.signOut().then(()=>location.reload());
+ if(b.id==='go'){const v=i=>+document.getElementById(i).value||0;
+  S={base:{'Força':cap((v('fl')/4+v('ag')/6+v('pr')/15)/3+1),'Resistência':cap((v('ca')-250)/50+1),Sabedoria:cap(v('es')/10+1),Vitalidade:cap(v('co')+1),'Vínculo':5,Disciplina:1},wake:'10:15',days:{}}}
+ else if(b.id==='reset'){if(!confirmReset){confirmReset=true;return render()}confirmReset=false;S=null;save();return render()}
+ else if(b.id==='add'){const v=document.getElementById('nova').value.trim();if(!v)return;(S.extra||=[]).push({id:'x'+Date.now(),nome:v})}
+ else if(b.dataset.del){S.extra=S.extra.filter(q=>q.id!==b.dataset.del)}
+ else if(b.dataset.gear){const g=GEAR.find(x=>x[0]===b.dataset.gear);S.gasto=(S.gasto||0)+g[4];(S.eq||={})[g[0]]=key(new Date())}
+ else if(b.dataset.foco){dur=+b.dataset.foco;fim=Date.now()+dur*60000;return render()}
+ else if(b.id==='parar'){fim=0;return render()}
+ else if(b.id==='chefe'){S.chefes=(S.chefes||0)+1}
+ else if(b.dataset.tab){tab=b.dataset.tab;buy=null;confirmReset=false;scrollTo(0,0);return render()}
+ else if(b.dataset.buy){const j=+b.dataset.buy;if(buy!==j){buy=j;return render()}buy=null;S.gasto=(S.gasto||0)+LOJA[j][1];(S.compras||=[]).push([key(new Date()),LOJA[j][0]])}
+ else if(b.dataset.plan){const k=b.dataset.plan;if(k===key(new Date())){const t=today();t.f=!t.f}else (S.plan||={})[k]=!livre(k)}
+ else{const t=today();t.d[b.dataset.m]=!t.d[b.dataset.m]}
+ confirmReset=false;render();save()};
+document.addEventListener('click',e=>{if(e.target.id==='fechar')document.getElementById('pop').remove()});
+app.onclick=clique;
+app.onchange=e=>{if(e.target.id==='wake'&&e.target.value){today();S.next=e.target.value;save()}};
+
+const sb=window.supabase?.createClient('https://zfvpqvytpqbhfvvofqcf.supabase.co','sb_publishable_wZue95tFSCC0nfYGPtVR6Q_NKoV8NCx');
+let uid=null,chain=Promise.resolve(),pending=false;
+save=()=>{const dados=S?copy(S):{};chain=chain.then(async()=>{
+ const{error}=await sb.from('estado').upsert({user_id:uid,dados,atualizado_em:new Date().toISOString()});
+ pending=!!error;msg(error?'Falha ao salvar. Confira a internet e toque de novo.':'')})};
+async function carregar(){await chain;if(pending)return save();
+ const{data,error}=await sb.from('estado').select('dados').eq('user_id',uid).maybeSingle();
+ if(error){msg('Não consegui carregar: '+error.message);return}
+ S=data?.dados?.base?data.dados:null;msg('');render()}
+function telaLogin(){app.innerHTML=`<section><h1>[Sistema] Identifique-se</h1><label>E-mail<input type="email" id="email" autocomplete="username"></label><label>Senha<input type="password" id="senha" autocomplete="current-password"></label><button id="entrar">Entrar</button></section>`}
+async function entrar(){const v=i=>document.getElementById(i).value;
+ const{data,error}=await sb.auth.signInWithPassword({email:v('email').trim(),password:v('senha')});
+ if(error)return msg('Acesso negado: '+error.message);
+ uid=data.user.id;carregar()}
+document.addEventListener('visibilitychange',()=>{if(uid&&S&&!document.hidden)carregar()});
+(async()=>{if(!sb)return msg('Sem conexão. Reabra o app com internet.');
+ const{data}=await sb.auth.getSession();
+ if(data.session){uid=data.session.user.id;carregar()}else telaLogin()})();
+</script></body></html>
